@@ -68,6 +68,7 @@ aside li button{width:100%;text-align:left;background:none;border:1px solid var(
 aside li button:hover{border-color:var(--ink)}
 aside li button i{width:9px;height:9px;border-radius:50%;flex:none;transform:translateY(-1px)}
 aside li small{color:var(--mute);font-size:13px}
+small.src{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .note{font-size:13px;color:var(--mute);margin-top:22px;border-top:1px solid var(--line);padding-top:10px}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
 @media(max-width:760px){main{flex-direction:column}aside{width:auto;border-left:0;border-top:1px solid var(--line);max-height:44%;padding:14px 16px 22px}aside h2{font-size:24px}header p{display:none}}
@@ -595,6 +596,8 @@ aside li small{color:var(--mute);font-size:13px}
 ~ กิเลส | กิจในอริยสัจ | เป็นสิ่งที่ต้องละใน
 ~ อริยบุคคล 4 | วิสุทธิ 7 | ผ่านลำดับ
 ~ วิสุทธิ 7 | ไตรสิกขา | ขยายจาก
+~ สักกายทิฏฐิ | อุปาทานขันธ์ 5 | เห็นว่าเป็นตัวตน | จูฬเวทัลลสูตร (ม.มู.): ธรรมทินนาเถรีตอบว่า อุปาทานขันธ์ 5 คือสักกายะ และสักกายทิฏฐิคือการเห็นขันธ์แต่ละข้อว่าเป็นตน
+~ โสดาบัน | อริยสัจ 4 | เห็นแจ้ง | รัตนสูตร (ขุ.ขุ. / ขุ.สุ.): ผู้เห็นแจ้งอริยสัจที่พระพุทธเจ้าทรงแสดงดีแล้ว จะไม่ถือเอาภพที่ 8
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -606,7 +609,7 @@ const nodes=[],byId=new Map(),links=[];
 for(const raw of document.getElementById('data').textContent.split('\n')){
   const l=raw.trim();if(!l||l[0]=='#')continue;
   if(l[0]=='>'){const[p,cs]=l.slice(1).split(':');for(const c of cs.split(','))links.push({source:p.trim(),target:c.trim(),t:'h'});continue}
-  if(l[0]=='~'){const[a,b,lab]=l.slice(1).split('|').map(s=>s.trim());links.push({source:a,target:b,t:'r',lab});continue}
+  if(l[0]=='~'){const[a,b,lab,src]=l.slice(1).split('|').map(s=>s.trim());links.push({source:a,target:b,t:'r',lab,src});continue}
   const[id,pali,g,desc,ref]=l.split('|');const n={id,pali,g,desc,ref,out:[],inn:[]};nodes.push(n);byId.set(id,n)}
 const ok=links.filter(k=>byId.has(k.source)&&byId.has(k.target));
 if(ok.length<links.length)console.warn('missing',links.filter(k=>!ok.includes(k)));
@@ -655,7 +658,7 @@ function zoomTo(ns,maxK){const el=svg.node(),w=el.clientWidth,h=el.clientHeight,
  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(maxK,w/(x1-x0+160),h/(y1-y0+120));
  svg.transition().duration(reduce()?0:600).call(zoom.transform,d3.zoomIdentity.translate(w/2,h/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2))}
 const center=(n,k)=>zoomTo([n],k);
-const li=(n,sub)=>`<li><button data-id="${esc(n.id)}"><i style="background:${G[n.g][1]}"></i><span>${esc(n.id)}${sub?` <small>${esc(sub)}</small>`:''}</span></button></li>`;
+const li=(n,sub,src)=>`<li><button data-id="${esc(n.id)}"><i style="background:${G[n.g][1]}"></i><span>${esc(n.id)}${sub?` <small>${esc(sub)}</small>`:''}${src?`<small class="src">ที่มา: ${esc(src)}</small>`:''}</span></button></li>`;
 function refHtml(r){if(!r)return'';const m=r.match(/^(\d+)\/(\d+)\s*(.*)$/);
  if(m)return`<div class="ref">ที่มา: <a href="https://84000.org/tipitaka/read/byitem.php?book=${m[1]}&item=${m[2]}" target="_blank" rel="noopener">${esc(m[3])} พระไตรปิฎกเล่ม ${m[1]} ข้อ ${m[2]}</a></div>`;
  return`<div class="ref">ที่มา: ${esc(r)}</div>`}
@@ -665,7 +668,7 @@ function select(id,z){const n=byId.get(id);if(!n)return;cur=id;pth=null;pE=new S
  near=new Set([id,...n.out.map(k=>k.target.id),...n.inn.map(k=>k.source.id)]);setGroups(near);
  nd.classed('sel',d=>d.id==id);vis();
  const kids=n.out.filter(k=>k.t=='h').map(k=>li(k.target)),pars=n.inn.filter(k=>k.t=='h').map(k=>li(k.source));
- const rel=[...n.out.filter(k=>k.t=='r').map(k=>li(k.target,k.lab)),...n.inn.filter(k=>k.t=='r').map(k=>li(k.source,'('+k.lab+' หัวข้อนี้)'))];
+ const rel=[...n.out.filter(k=>k.t=='r').map(k=>li(k.target,k.lab,k.src)),...n.inn.filter(k=>k.t=='r').map(k=>li(k.source,'('+k.lab+' หัวข้อนี้)',k.src))];
  const sec=(t,a)=>a.length?`<h3>${t} (${a.length})</h3><ul>${a.join('')}</ul>`:'';
  info.innerHTML=`<span class="tag"><i style="background:${G[n.g][1]}"></i>${G[n.g][0]}</span><h2>${esc(n.id)}</h2><p class="pali">${esc(n.pali)}</p><p>${esc(n.desc)}</p>${refHtml(n.ref)}<button class="act" data-from="${esc(n.id)}">หาเส้นทางจากหัวข้อนี้ไปยัง…</button>${sec('แตกกิ่งเป็น',kids)}${sec('เป็นส่วนของ',pars)}${sec('เชื่อมโยงกับ',rel)}${note}`;
  info.scrollTop=0;
@@ -685,7 +688,7 @@ function paths(a,z,avoid){const skip=id=>avoid&&id=='พุทธธรรม'&&
 const say=k=>k.t=='h'?'แตกกิ่งเป็น':k.lab;
 function showPath(i){const p=pth.list[i];pth.i=i;near=new Set(p);pE=new Set();
  const steps=p.map((id,j)=>{let s=li(byId.get(id));if(j<p.length-1){const k=ekey.get(id+'|'+p[j+1])[0];pE.add(k);
-  s+=`<li class="ed">↓ <b>${esc(k.source.id)}</b> ${esc(say(k))} <b>${esc(k.target.id)}</b></li>`}return s}).join('');
+  s+=`<li class="ed">↓ <b>${esc(k.source.id)}</b> ${esc(say(k))} <b>${esc(k.target.id)}</b>${k.src?`<small class="src">ที่มา: ${esc(k.src)}</small>`:''}</li>`}return s}).join('');
  setGroups(near);nd.classed('sel',d=>d.id==p[0]||d.id==p[p.length-1]);vis();
  const tabs=pth.list.length>1?`<div class="tabs">${pth.list.map((_,j)=>`<button data-tab="${j}" aria-pressed="${j==i}">ทาง ${j+1}</button>`).join('')}</div>`:'';
  info.innerHTML=`<span class="tag">เส้นทางเชื่อมโยง</span><h2>${esc(p[0])} → ${esc(p[p.length-1])}</h2><p class="pali">เชื่อมกันใน ${p.length-1} ขั้น · พบ ${pth.list.length}${pth.list.length>=6?'+':''} เส้นทางที่สั้นที่สุด</p>${tabs}<ol class="steps">${steps}</ol><p class="note">เส้นทางคำนวณจากเส้นเชื่อมในแผนผัง ตามเส้นที่สั้นที่สุด ${hub.checked?'โดยไม่ผ่านจุดศูนย์กลาง "พุทธธรรม" ':''}คลิกชื่อหัวข้อเพื่อดูรายละเอียด</p>`;
