@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>แผนผังพุทธธรรม</title>
-<meta name="claude:search" content="แผนผังเครือข่ายคำสอนพุทธธรรมแบบโต้ตอบได้ ตั้งแต่อริยสัจ 4 ไตรลักษณ์ ปฏิจจสมุปบาท ไตรสิกขา โพธิปักขิยธรรม 37 กิเลส ไปจนถึงธรรมสำหรับคฤหัสถ์ คลิกหัวข้อธรรมเพื่อดูคำอธิบาย คำบาลี ที่มาในพระไตรปิฎก และหัวข้อที่เชื่อมโยงกัน เป็นกราฟจุดและเส้นสีตามหมวดธรรมที่ลาก ซูม และค้นหาได้ คล้าย mindmap หรือ knowledge graph ของพระพุทธศาสนา">
+<meta name="claude:search" content="แผนผังเครือข่ายคำสอนพุทธธรรมแบบโต้ตอบได้ ตั้งแต่อริยสัจ 4 ไตรลักษณ์ ปฏิจจสมุปบาท ไตรสิกขา โพธิปักขิยธรรม 37 กิเลส ไปจนถึงธรรมสำหรับคฤหัสถ์ คลิกหัวข้อธรรมเพื่อดูคำอธิบาย คำบาลี ที่มาในพระไตรปิฎก และหัวข้อที่เชื่อมโยงกัน หรือเลือกสองหัวข้อเพื่อดูเส้นทางเชื่อมโยงระหว่างกัน เป็นกราฟจุดและเส้นสีตามหมวดธรรมที่ลาก ซูม และค้นหาได้ คล้าย mindmap หรือ knowledge graph ของพระพุทธศาสนา">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Tha
 header{background:var(--band);color:var(--bandink);padding:12px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 h1{font:700 clamp(24px,3vw,34px)/1.05 Anuphan,Sarabun,sans-serif;margin:0}
 header p{margin:0;font-size:14px;opacity:.85;flex:1 1 260px}
-#q{font:16px Sarabun,sans-serif;padding:9px 12px;border-radius:8px;border:0;width:min(280px,100%);min-height:44px;background:#fff3e6;color:#2a1a1a}
+#q{font:16px Sarabun,sans-serif;padding:9px 12px;border-radius:8px;border:0;width:min(280px,100%);flex:1 1 180px;max-width:280px;min-height:44px;background:#fff3e6;color:#2a1a1a}
 #q:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px max(16px,2vw);border-bottom:1px solid var(--line);background:var(--bg)}
 .chips button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px 6px 10px;font:14px Sarabun,sans-serif;min-height:36px;cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -36,7 +36,25 @@ svg text{font:13px Sarabun,sans-serif;fill:var(--ink);paint-order:stroke;stroke:
 .lk{stroke:var(--line);stroke-width:1.2px}
 .lk.r{stroke-dasharray:4 3;stroke:light-dark(#c9a48a,#7a5a4a)}
 .lk.hi{stroke:var(--ink);stroke-opacity:.75;stroke-width:1.8px}
+.lk.pt{stroke:var(--acc);stroke-width:4px;stroke-opacity:1;stroke-dasharray:none}
+.n.pt circle{stroke:var(--acc);stroke-width:3px}
 .fade{opacity:.12}.off{display:none}
+.chips .tool2[aria-pressed=true]{background:var(--band);color:var(--bandink);border-color:var(--band)}
+#home{font:600 15px Sarabun,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid #fff3e6;background:none;color:var(--bandink);cursor:pointer;flex:none}
+.x{background:var(--band);color:var(--bandink);border-color:var(--band)}
+#pb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px max(16px,2vw);border-bottom:1px solid var(--line);background:var(--panel)}
+#pb[hidden]{display:none}
+#pb input[type=text]{font:16px Sarabun,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;flex:1 1 160px;max-width:260px}
+#pb button{font:15px Sarabun,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#pb #pgo{background:var(--band);color:var(--bandink);border-color:var(--band)}
+#pb label{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
+aside .act{margin-top:12px;font:15px Sarabun,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--band);background:none;color:var(--ink);cursor:pointer}
+aside .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+aside .tabs button{font:14px Sarabun,sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+aside .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a1008}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.steps .ed{font-size:14px;color:var(--mute);padding:2px 4px 2px 14px;border-left:3px solid var(--acc);margin-left:8px}
+.steps .ed b{color:var(--ink);font-weight:600}
 aside{width:360px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:18px 20px 28px}
 aside .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
 aside .tag i{width:10px;height:10px;border-radius:50%}
@@ -58,11 +76,13 @@ aside li small{color:var(--mute);font-size:13px}
 <body>
 <header>
 <h1>แผนผังพุทธธรรม</h1>
-<p>คำสอนแต่ละหมวดแตกกิ่งและโยงถึงกันอย่างไร คลิกหัวข้อธรรมเพื่อดูรายละเอียด ลากเพื่อเลื่อน หมุนล้อหรือถ่างนิ้วเพื่อซูม</p>
+<p>คำสอนแต่ละหมวดแตกกิ่งและโยงถึงกันอย่างไร คลิกหัวข้อธรรมเพื่อดูรายละเอียด กด "หาเส้นทาง" เพื่อดูว่าสองหัวข้อโยงถึงกันอย่างไร ลากเพื่อเลื่อน หมุนล้อหรือถ่างนิ้วเพื่อซูม</p>
 <input id="q" list="names" placeholder="ค้นหาหัวข้อธรรม เช่น สติ, นิพพาน" aria-label="ค้นหาหัวข้อธรรม">
 <datalist id="names"></datalist>
+<button id="home">เริ่มที่อริยสัจ 4</button>
 </header>
 <nav class="chips" id="chips" aria-label="หมวดธรรม"></nav>
+<div id="pb" hidden><input type="text" id="pa" list="names" placeholder="จาก เช่น อริยสัจ 4" aria-label="หัวข้อต้นทาง"><button id="psw" aria-label="สลับต้นทางปลายทาง">⇄</button><input type="text" id="pz" list="names" placeholder="ถึง เช่น ปัญญา" aria-label="หัวข้อปลายทาง"><button id="pgo">หาเส้นทาง</button><label><input type="checkbox" id="hub" checked> ไม่ผ่านพุทธธรรม</label></div>
 <main>
 <div id="g"><div id="load">กำลังวาดแผนผัง…</div><svg id="svg" role="img" aria-label="กราฟเครือข่ายหัวข้อธรรมและความเชื่อมโยง"></svg></div>
 <aside id="info" aria-live="polite"></aside>
@@ -597,7 +617,8 @@ const R=n=>4+Math.sqrt(n.deg)*2.6;
 document.getElementById('names').innerHTML=nodes.map(n=>`<option value="${esc(n.id)}">`).join('');
 const on=new Set(Object.keys(G));let focus=false;
 const chips=document.getElementById('chips');
-chips.innerHTML=Object.entries(G).map(([k,[t,c]])=>`<button data-g="${k}" aria-pressed="true"><i style="background:${c}"></i>${t}</button>`).join('')+'<button class="tool" id="fo" aria-pressed="false">เฉพาะที่เชื่อมกัน</button><button id="fit">ดูทั้งหมด</button>';
+chips.innerHTML=Object.entries(G).map(([k,[t,c]])=>`<button data-g="${k}" aria-pressed="true"><i style="background:${c}"></i>${t}</button>`).join('')+'<button class="tool" id="fo" aria-pressed="false">เฉพาะที่เชื่อมกัน</button><button class="tool2" id="pt" aria-pressed="false">หาเส้นทาง</button><button id="fit">ดูทั้งหมด</button>';
+const ekey=new Map();for(const k of ok)for(const key of [k.source+'|'+k.target,k.target+'|'+k.source])(ekey.get(key)||ekey.set(key,[]).get(key)).push(k);
 
 const svg=d3.select('#svg'),root=svg.append('g');
 const zoom=d3.zoom().scaleExtent([.15,5]).on('zoom',e=>{root.attr('transform',e.transform);labels()});
@@ -621,41 +642,86 @@ nd.call(d3.drag().on('start',(e,n)=>{if(!e.active)sim.alphaTarget(.2).restart();
 nd.on('click',(e,n)=>{e.stopPropagation();select(n.id,false)});
 document.getElementById('load').remove();
 
-let cur=null,near=new Set();
+let cur=null,near=new Set(),pth=null,pE=new Set();
+const info=document.getElementById('info');
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function labels(){const k=d3.zoomTransform(svg.node()).k,fs=Math.max(13,12/k);nd.select('text').style('font-size',fs+'px').style('stroke-width',fs*.27+'px').style('display',n=>near.has(n.id)||n.deg*k>=5||k>1.9?null:'none')}
-function vis(){nd.classed('off',n=>!on.has(n.g)||(focus&&cur&&!near.has(n.id)));
- lk.classed('off',k=>!on.has(k.source.g)||!on.has(k.target.g)||(focus&&cur&&!(near.has(k.source.id)&&near.has(k.target.id))));
- nd.classed('fade',n=>!focus&&cur&&!near.has(n.id));
- lk.classed('fade',k=>!focus&&cur&&k.source.id!=cur&&k.target.id!=cur).classed('hi',k=>cur&&(k.source.id==cur||k.target.id==cur));labels()}
-function center(n,k){const el=svg.node(),w=el.clientWidth,h=el.clientHeight;
- const t=d3.zoomIdentity.translate(w/2,h/2).scale(k).translate(-n.x,-n.y);
- svg.transition().duration(matchMedia('(prefers-reduced-motion: reduce)').matches?0:600).call(zoom.transform,t)}
+function vis(){const act=cur||pth;
+ nd.classed('off',n=>!near.has(n.id)&&(!on.has(n.g)||(focus&&act)));
+ lk.classed('off',k=>pE.has(k)?false:(!on.has(k.source.g)||!on.has(k.target.g)||(focus&&act&&!(near.has(k.source.id)&&near.has(k.target.id)))));
+ nd.classed('fade',n=>!focus&&act&&!near.has(n.id)).classed('pt',n=>!!pth&&near.has(n.id));
+ lk.classed('fade',k=>!focus&&act&&(pth?!pE.has(k):(k.source.id!=cur&&k.target.id!=cur))).classed('hi',k=>!pth&&cur&&(k.source.id==cur||k.target.id==cur)).classed('pt',k=>pE.has(k));labels()}
+function zoomTo(ns,maxK){const el=svg.node(),w=el.clientWidth,h=el.clientHeight,xs=ns.map(n=>n.x),ys=ns.map(n=>n.y);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(maxK,w/(x1-x0+160),h/(y1-y0+120));
+ svg.transition().duration(reduce()?0:600).call(zoom.transform,d3.zoomIdentity.translate(w/2,h/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2))}
+const center=(n,k)=>zoomTo([n],k);
 const li=(n,sub)=>`<li><button data-id="${esc(n.id)}"><i style="background:${G[n.g][1]}"></i><span>${esc(n.id)}${sub?` <small>${esc(sub)}</small>`:''}</span></button></li>`;
 function refHtml(r){if(!r)return'';const m=r.match(/^(\d+)\/(\d+)\s*(.*)$/);
  if(m)return`<div class="ref">ที่มา: <a href="https://84000.org/tipitaka/read/byitem.php?book=${m[1]}&item=${m[2]}" target="_blank" rel="noopener">${esc(m[3])} พระไตรปิฎกเล่ม ${m[1]} ข้อ ${m[2]}</a></div>`;
  return`<div class="ref">ที่มา: ${esc(r)}</div>`}
-function select(id,zoomTo){const n=byId.get(id);if(!n)return;cur=id;
- near=new Set([id,...n.out.map(k=>k.target.id),...n.inn.map(k=>k.source.id)]);
- for(const g of [n.g,...[...near].map(x=>byId.get(x).g)])if(!on.has(g)){on.add(g);chips.querySelector(`[data-g=${g}]`).setAttribute('aria-pressed','true')}
+const note='<p class="note">เรียบเรียงจากหลักธรรมในพระไตรปิฎกและพจนานุกรมพุทธศาสน์ หัวข้อที่ซ้ำในหลายหมวด เช่น สติ วิริยะ สมาธิ รวมเป็นจุดเดียว เลขเล่มและข้อควรเปิดตรวจกับต้นฉบับอีกครั้ง</p>';
+function setGroups(ids){for(const id of ids){const g=byId.get(id).g;if(!on.has(g)){on.add(g);chips.querySelector(`[data-g=${g}]`).setAttribute('aria-pressed','true')}}}
+function select(id,z){const n=byId.get(id);if(!n)return;cur=id;pth=null;pE=new Set();
+ near=new Set([id,...n.out.map(k=>k.target.id),...n.inn.map(k=>k.source.id)]);setGroups(near);
  nd.classed('sel',d=>d.id==id);vis();
  const kids=n.out.filter(k=>k.t=='h').map(k=>li(k.target)),pars=n.inn.filter(k=>k.t=='h').map(k=>li(k.source));
  const rel=[...n.out.filter(k=>k.t=='r').map(k=>li(k.target,k.lab)),...n.inn.filter(k=>k.t=='r').map(k=>li(k.source,'('+k.lab+' หัวข้อนี้)'))];
  const sec=(t,a)=>a.length?`<h3>${t} (${a.length})</h3><ul>${a.join('')}</ul>`:'';
- document.getElementById('info').innerHTML=`<span class="tag"><i style="background:${G[n.g][1]}"></i>${G[n.g][0]}</span><h2>${esc(n.id)}</h2><p class="pali">${esc(n.pali)}</p><p>${esc(n.desc)}</p>${refHtml(n.ref)}${sec('แตกกิ่งเป็น',kids)}${sec('เป็นส่วนของ',pars)}${sec('เชื่อมโยงกับ',rel)}<p class="note">เรียบเรียงจากหลักธรรมในพระไตรปิฎกและพจนานุกรมพุทธศาสน์ หัวข้อที่ซ้ำในหลายหมวด เช่น สติ วิริยะ สมาธิ รวมเป็นจุดเดียว เลขเล่มและข้อควรเปิดตรวจกับต้นฉบับอีกครั้ง</p>`;
- document.getElementById('info').scrollTop=0;
- center(n,zoomTo?1.6:Math.max(d3.zoomTransform(svg.node()).k,1.1))}
-document.getElementById('info').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)select(b.dataset.id,true)});
+ info.innerHTML=`<span class="tag"><i style="background:${G[n.g][1]}"></i>${G[n.g][0]}</span><h2>${esc(n.id)}</h2><p class="pali">${esc(n.pali)}</p><p>${esc(n.desc)}</p>${refHtml(n.ref)}<button class="act" data-from="${esc(n.id)}">หาเส้นทางจากหัวข้อนี้ไปยัง…</button>${sec('แตกกิ่งเป็น',kids)}${sec('เป็นส่วนของ',pars)}${sec('เชื่อมโยงกับ',rel)}${note}`;
+ info.scrollTop=0;
+ center(n,z?1.6:Math.max(d3.zoomTransform(svg.node()).k,1.1))}
+
+// ---- หาเส้นทาง ----
+const pb=document.getElementById('pb'),pa=document.getElementById('pa'),pz=document.getElementById('pz'),hub=document.getElementById('hub');
+const find=v=>{v=v.trim();return v&&(byId.get(v)||nodes.find(n=>n.id.includes(v)||n.pali.toLowerCase().includes(v.toLowerCase())))};
+function paths(a,z,avoid){const skip=id=>avoid&&id=='พุทธธรรม'&&id!=a&&id!=z;
+ const dist=new Map([[a,0]]),pre=new Map(),qu=[a];
+ while(qu.length){const x=qu.shift();if(x==z)break;const n=byId.get(x);
+  for(const y of [...n.out.map(k=>k.target.id),...n.inn.map(k=>k.source.id)]){if(skip(y))continue;
+   if(!dist.has(y)){dist.set(y,dist.get(x)+1);pre.set(y,[x]);qu.push(y)}else if(dist.get(y)==dist.get(x)+1&&!pre.get(y).includes(x))pre.get(y).push(x)}}
+ if(!dist.has(z))return[];const out=[];
+ const walk=(y,acc)=>{if(out.length>=6)return;if(y==a){out.push([a,...acc]);return}for(const x of pre.get(y))walk(x,[y,...acc])};
+ walk(z,[]);return out}
+const say=k=>k.t=='h'?'แตกกิ่งเป็น':k.lab;
+function showPath(i){const p=pth.list[i];pth.i=i;near=new Set(p);pE=new Set();
+ const steps=p.map((id,j)=>{let s=li(byId.get(id));if(j<p.length-1){const k=ekey.get(id+'|'+p[j+1])[0];pE.add(k);
+  s+=`<li class="ed">↓ <b>${esc(k.source.id)}</b> ${esc(say(k))} <b>${esc(k.target.id)}</b></li>`}return s}).join('');
+ setGroups(near);nd.classed('sel',d=>d.id==p[0]||d.id==p[p.length-1]);vis();
+ const tabs=pth.list.length>1?`<div class="tabs">${pth.list.map((_,j)=>`<button data-tab="${j}" aria-pressed="${j==i}">ทาง ${j+1}</button>`).join('')}</div>`:'';
+ info.innerHTML=`<span class="tag">เส้นทางเชื่อมโยง</span><h2>${esc(p[0])} → ${esc(p[p.length-1])}</h2><p class="pali">เชื่อมกันใน ${p.length-1} ขั้น · พบ ${pth.list.length}${pth.list.length>=6?'+':''} เส้นทางที่สั้นที่สุด</p>${tabs}<ol class="steps">${steps}</ol><p class="note">เส้นทางคำนวณจากเส้นเชื่อมในแผนผัง ตามเส้นที่สั้นที่สุด ${hub.checked?'โดยไม่ผ่านจุดศูนย์กลาง "พุทธธรรม" ':''}คลิกชื่อหัวข้อเพื่อดูรายละเอียด</p>`;
+ info.scrollTop=0;zoomTo(p.map(id=>byId.get(id)),1.6)}
+function runPath(){const a=find(pa.value),z=find(pz.value);
+ if(!a||!z){info.innerHTML=`<span class="tag">เส้นทางเชื่อมโยง</span><h2>ไม่พบหัวข้อ</h2><p>${!a?'ช่อง "จาก"':'ช่อง "ถึง"'} ไม่ตรงกับหัวข้อธรรมในแผนผัง ลองเลือกจากรายการที่ขึ้นมาตอนพิมพ์</p>`;return}
+ pa.value=a.id;pz.value=z.id;cur=null;
+ if(a==z){select(a.id,true);return}
+ const list=paths(a.id,z.id,hub.checked);
+ if(!list.length){pth=null;pE=new Set();near=new Set([a.id,z.id]);vis();info.innerHTML=`<span class="tag">เส้นทางเชื่อมโยง</span><h2>${esc(a.id)} → ${esc(z.id)}</h2><p>ไม่พบเส้นทางเชื่อมกัน${hub.checked?' ลองเอาเครื่องหมายออกจาก "ไม่ผ่านพุทธธรรม"':''}</p>`;return}
+ pth={list,i:0};showPath(0)}
+function openBar(v,from){pb.hidden=!v;document.getElementById('pt').setAttribute('aria-pressed',v);if(v){if(from)pa.value=from;(from?pz:pa).focus()}}
+document.getElementById('pgo').addEventListener('click',runPath);
+document.getElementById('psw').addEventListener('click',()=>{[pa.value,pz.value]=[pz.value,pa.value];if(pa.value&&pz.value)runPath()});
+for(const el of [pa,pz])el.addEventListener('keydown',e=>{if(e.key=='Enter')runPath()});
+hub.addEventListener('change',()=>{if(pth)runPath()});
+
+info.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tab)return showPath(+t.dataset.tab);
+ if(t.dataset.from)return openBar(true,t.dataset.from);
+ if(t.dataset.id)select(t.dataset.id,true)});
+function clearAll(){pth=null;pE=new Set();cur=null;near=new Set();nd.classed('sel',false)}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id=='fit'){cur=null;near=new Set();nd.classed('sel',false);vis();fit();return}
+ if(b.id=='fit'){clearAll();vis();fit();return}
+ if(b.id=='pt'){openBar(pb.hidden);return}
  if(b.id=='fo'){focus=!focus;b.setAttribute('aria-pressed',focus);vis();return}
  const g=b.dataset.g;on.has(g)?on.delete(g):on.add(g);b.setAttribute('aria-pressed',on.has(g));vis()});
+document.getElementById('home').addEventListener('click',()=>{clearAll();focus=false;document.getElementById('fo').setAttribute('aria-pressed','false');
+  for(const g of Object.keys(G)){on.add(g);chips.querySelector(`[data-g=${g}]`).setAttribute('aria-pressed','true')}
+  openBar(false);select('อริยสัจ 4',true)});
 const q=document.getElementById('q');
-q.addEventListener('change',()=>{const v=q.value.trim();const n=byId.get(v)||nodes.find(n=>n.id.includes(v)||n.pali.toLowerCase().includes(v.toLowerCase()));if(v&&n){select(n.id,true);q.blur()}});
+q.addEventListener('change',()=>{const n=find(q.value);if(n){select(n.id,true);q.blur()}});
 function fit(){const el=svg.node(),w=el.clientWidth,h=el.clientHeight,xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y);
  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(w/(x1-x0+80),h/(y1-y0+80));
  svg.call(zoom.transform,d3.zoomIdentity.translate(w/2,h/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2))}
 fit();select('อริยสัจ 4',false);
-svg.on('click',()=>{});
 }
 </script>
 </body>
